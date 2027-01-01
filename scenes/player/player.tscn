@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ooo23i480oql"]
+
+[ext_resource type="Script" uid="uid://dok4fv1cgmhfx" path="res://scripts/player/player.gd" id="1_8afob"]
+[ext_resource type="Script" path="res://scripts/player/gathering.gd" id="2_gather"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7sdtr"]
+radius = 0.4
+height = 1.8
+
+[node name="Player" type="CharacterBody3D" unique_id=1428063536]
+script = ExtResource("1_8afob")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=59179396]
+shape = SubResource("CapsuleShape3D_7sdtr")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1133845847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.30200005)
+fov = 90.0
+far = 1500.0
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=1358133243]
+target_position = Vector3(0, 0, -3)
+
+[node name="Gathering" type="Node3D" parent="."]
+script = ExtResource("2_gather")

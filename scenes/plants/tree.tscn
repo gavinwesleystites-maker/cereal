@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/plants/plant.gd" id="1"]
+[ext_resource type="PackedScene" path="res://models/foilage/tree.blend" id="2"]
+
+[sub_resource type="CylinderShape3D" id="shape"]
+height = 3.0
+radius = 0.35
+
+[node name="Tree" type="Node3D"]
+script = ExtResource("1")
+model_height = 7.0
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="Hitbox" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("shape")

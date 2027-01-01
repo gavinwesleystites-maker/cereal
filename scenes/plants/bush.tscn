@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/plants/plant.gd" id="1"]
+[ext_resource type="PackedScene" path="res://models/foilage/bush.blend" id="2"]
+
+[node name="Bush" type="Node3D"]
+script = ExtResource("1")
+model_height = 1.1
+
+[node name="Model" parent="." instance=ExtResource("2")]

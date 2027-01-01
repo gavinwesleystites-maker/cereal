@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://jwdf5y233hg6"]
+
+[ext_resource type="PackedScene" uid="uid://ooo23i480oql" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="Texture2D" uid="uid://dq2ggrx6butxp" path="res://textures/sky/sky_sunny007_hdr.exr" id="2_sky"]
+[ext_resource type="Script" uid="uid://csi1i074lpy1i" path="res://scripts/world/wilderness_world.gd" id="3_world"]
+[ext_resource type="Script" uid="uid://bhoi5803pvw0c" path="res://scripts/ui/hud.gd" id="4_hud"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_world"]
+panorama = ExtResource("2_sky")
+
+[sub_resource type="Sky" id="Sky_world"]
+sky_material = SubResource("PanoramaSkyMaterial_world")
+
+[sub_resource type="Environment" id="Environment_world"]
+background_mode = 2
+sky = SubResource("Sky_world")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_radius = 1.6
+ssil_enabled = true
+ssil_intensity = 0.5
+glow_enabled = true
+glow_intensity = 0.55
+glow_bloom = 0.06
+glow_hdr_threshold = 0.9
+fog_enabled = true
+fog_light_color = Color(0.62, 0.71, 0.82, 1)
+fog_light_energy = 0.9
+fog_sun_scatter = 0.12
+fog_density = 0.0026
+fog_sky_affect = 0.45
+fog_aerial_perspective = 0.5
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.006
+volumetric_fog_albedo = Color(0.82, 0.88, 0.95, 1)
+volumetric_fog_emission = Color(0.55, 0.66, 0.82, 1)
+volumetric_fog_emission_energy = 0.35
+volumetric_fog_gi_inject = 0.5
+volumetric_fog_length = 190.0
+volumetric_fog_sky_affect = 0.8
+adjustment_enabled = true
+adjustment_contrast = 1.08
+adjustment_saturation = 1.1
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_water"]
+size = Vector2(520, 520)
+subdivide_width = 96
+subdivide_depth = 96
+
+[node name="World" type="Node3D" unique_id=1936131943]
+script = ExtResource("3_world")
+player_path = NodePath("Player")
+chunk_root_path = NodePath("Chunks")
+water_path = NodePath("Water")
+environment_path = NodePath("WorldEnvironment")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1509165036]
+environment = SubResource("Environment_world")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=661100584]
+transform = Transform3D(-0.6691305, 0.4368096, -0.60121685, 0, 0.809017, 0.58778524, 0.74314487, 0.39330503, -0.54133797, 0, 0, 0)
+light_energy = 1.15
+light_angular_distance = 0.6
+shadow_enabled = true
+shadow_bias = 0.08
+shadow_normal_bias = 2.2
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.06
+directional_shadow_max_distance = 240.0
+
+[node name="Chunks" type="Node3D" parent="." unique_id=1718933376]
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=1191967952]
+mesh = SubResource("PlaneMesh_water")
+
+[node name="Player" parent="." unique_id=595205949 instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1580158971]
+script = ExtResource("4_hud")
